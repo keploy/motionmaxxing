@@ -66,7 +66,7 @@ if (fps <= 0 || scale <= 0 || scale > 4) die('bad --fps/--scale');
 const format = opt.format || 'jpeg';
 if (!['jpeg', 'png'].includes(format)) die('--format must be jpeg or png');
 const frameTimeout = num(opt['frame-timeout'], 30, 'frame-timeout');
-if (!(frameTimeout > 0)) die('--frame-timeout must be a positive number of seconds');
+if (!(frameTimeout > 0 && frameTimeout <= 2147483)) die('--frame-timeout must be a positive number of seconds, at most 2147483');
 const shutterOn = opt.shutter !== undefined;
 const shutter = shutterOn ? num(opt.shutter, 180, 'shutter') : 0;
 if (shutterOn && !(shutter > 0 && shutter <= 360)) die('--shutter is an angle in degrees, 0 < angle <= 360 (180 is the film default)');
