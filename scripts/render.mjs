@@ -233,7 +233,7 @@ const cleanup = async () => { try { await browser?.close(); } catch {} };
   await page.eval('window.__mdFrame(0)', { timeout: frameTimeout * 1000 }); // settle at t=0 once
 
   // fast: only for frames piped into ffmpeg, never for a still that is kept on disk (see shot()).
-  const grab = async (t) => { await page.eval(`window.__mdFrame(${t})`, { timeout: frameTimeout * 1000 }); return page.shot({ format: stillMode ? 'png' : format, quality: 92, fast: !stillMode }); };
+  const grab = async (t) => { await page.eval(`window.__mdFrame(${t})`, { timeout: frameTimeout * 1000 }).catch((e) => { throw /timeout after/.test(e.message) ? new Error(`${e.message} seeking t=${t}s (raise --frame-timeout)`) : e; }); return page.shot({ format: stillMode ? 'png' : format, quality: 92, fast: !stillMode }); };
 
   // window.__events -> JSON file (read after seeking, so events registered lazily by the timeline are included)
   const saveEvents = async (file) => {
