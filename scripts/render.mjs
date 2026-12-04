@@ -26,7 +26,8 @@
 //                       films, it kills banding; ffmpeg noise strength = grain x 100, same seed => same bytes). Works without --shutter.
 //   --grain-seed 7      seed for --grain (default 7)
 //   --no-skip-hidden    seek <video>s that are hidden too (needed only when a hidden one feeds a canvas/WebGL texture)
-//   --frame-timeout 30  seconds one frame's seek may take before the render fails (raise it for 4K / heavy films)
+//   --frame-timeout 30  seconds one seek may take before the render fails (each sub-frame with --shutter). Raise it when
+//                       a slow page fails with "timeout after 30000ms"; <video> seeks keep their own 3s wait
 //
 // Events: if the page exposes window.__events = [{t, frame, type, label}, ...] (cuts, shows, hides, hits - filled by the
 // composition while it is seeked, or up front), it is read AFTER rendering and written to <out>.events.json beside the MP4
