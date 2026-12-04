@@ -230,7 +230,7 @@ const cleanup = async () => { try { await browser?.close(); } catch {} };
   await page.setViewport(W, H, scale);
   console.error(`page: ${W}x${H} @${scale}x  seek=${info.strategy}${info.timelines.length ? ' [' + info.timelines.join(',') + ']' : ''}  videos=${info.videos}  duration=${info.duration ?? '?'} (${info.durationFrom || 'none'})`);
   if (info.strategy === 'none') console.error('warn: no seek mechanism found (__seek / __timelines / gsap) - frames will be a static page');
-  await page.eval('window.__mdFrame(0)'); // settle at t=0 once
+  await page.eval('window.__mdFrame(0)', { timeout: frameTimeout * 1000 }); // settle at t=0 once
 
   // fast: only for frames piped into ffmpeg, never for a still that is kept on disk (see shot()).
   const grab = async (t) => { await page.eval(`window.__mdFrame(${t})`, { timeout: frameTimeout * 1000 }); return page.shot({ format: stillMode ? 'png' : format, quality: 92, fast: !stillMode }); };
